@@ -33,10 +33,11 @@ nav a:hover{color:var(--gold)}
 nav a.active{color:var(--ink);border-color:var(--gold)}
 
 /* ===== hero ===== */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center;padding:112px clamp(24px,6vw,80px) var(--s8);position:relative}
-.hero img{width:100%;max-height:76vh;object-fit:contain;box-shadow:0 30px 60px -30px rgba(43,42,38,.35)}
-.hero-title{writing-mode:vertical-rl;font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:500;letter-spacing:.3em;line-height:1.6;height:min(78vh,640px)}
-.hero-title .award{font-size:.75rem;color:var(--gold);letter-spacing:.3em;margin-top:1.2em}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center;padding:112px clamp(24px,6vw,80px) var(--s12);position:relative}
+.hero img{width:100%;max-height:68vh;object-fit:contain;box-shadow:0 30px 60px -30px rgba(43,42,38,.35)}
+.hero-title{writing-mode:vertical-rl;height:auto;max-height:68vh;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4)}
+.hero-title .title-main{font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:500;letter-spacing:.3em;line-height:1.6}
+.hero-title .award{font-size:.75rem;color:var(--gold);letter-spacing:.3em;line-height:2.2}
 .scroll-hint{position:absolute;bottom:var(--s3);left:50%;transform:translateX(-50%);font-family:var(--sans);font-size:.7rem;letter-spacing:.4em;color:var(--sub)}
 .scroll-hint::after{content:"";display:block;width:1px;height:var(--s6);background:var(--sub);margin:var(--s1) auto 0;animation:drop 2.2s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -110,7 +111,7 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
 @media (max-width:860px){.lb{grid-template-columns:1fr}.lb aside{display:none}}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;padding-top:96px}
-  .hero-title{writing-mode:horizontal-tb;height:auto}
+  .hero-title{writing-mode:horizontal-tb;height:auto;max-height:none}
   .profile-inner{grid-template-columns:1fr;gap:40px}
   .portrait{max-width:240px;margin:0 auto;width:100%}
   .profile .name,.profile .romaji{text-align:center}
@@ -217,7 +218,7 @@ fetch('works.json').then(r=>r.json()).then(data=>{
   // hero
   document.getElementById('hero-img').src = main.file;
   document.getElementById('hero-title').innerHTML =
-    `${main.title}<div class="award">${main.award.split('（')[0]}　${main.size}<br>${main.materials}</div>`;
+    `<div class="title-main">${main.title}</div><div class="award">${main.award.split('（')[0]}　${main.size}<br>${main.materials}</div>`;
 
   // statement（冒頭2段落＋残りは「全文を読む」）
   const paras = main.caption.split('\n').filter(t=>t.trim());
