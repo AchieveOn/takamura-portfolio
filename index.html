@@ -32,6 +32,16 @@ nav a{font-family:var(--sans);font-size:.8rem;letter-spacing:.22em;color:var(--s
 nav a:hover{color:var(--gold)}
 nav a.active{color:var(--ink);border-color:var(--gold)}
 
+/* ===== hamburger menu（モバイル） ===== */
+.menu-btn{display:none;background:none;border:0;width:40px;height:40px;padding:0;cursor:pointer;position:relative;z-index:21}
+.menu-btn span{position:absolute;left:6px;right:6px;height:1px;background:var(--ink);transition:transform .35s cubic-bezier(.22,.61,.36,1),opacity .25s}
+.menu-btn span:nth-child(1){top:15px}
+.menu-btn span:nth-child(2){top:20px}
+.menu-btn span:nth-child(3){top:25px}
+.menu-btn.open span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
 /* ===== hero ===== */
 .hero{min-height:100vh;display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center;padding:112px clamp(24px,6vw,80px) var(--s12);position:relative}
 .hero img{width:100%;max-height:68vh;object-fit:contain;box-shadow:0 30px 60px -30px rgba(43,42,38,.35)}
@@ -122,8 +132,14 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
   header{padding:var(--s2) var(--s3);align-items:center}
   .brand{font-size:.9rem}
   .brand small{display:none}
-  nav{gap:var(--s2)}
-  nav a{font-size:.72rem;letter-spacing:.14em}
+  .menu-btn{display:block}
+  nav#nav{
+    position:fixed;inset:0;
+    display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--s6);
+    background:var(--bg);
+  }
+  nav#nav.open{display:flex}
+  nav#nav a{font-size:1.1rem;letter-spacing:.3em;padding-bottom:0;border-bottom:0}
   h2.label{font-size:1.15rem}
 }
 </style>
@@ -137,6 +153,9 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
     <a href="#profile">PROFILE</a>
     <a href="#contact">CONTACT</a>
   </nav>
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
+    <span></span><span></span><span></span>
+  </button>
 </header>
 
 <section class="hero" id="top">
@@ -216,7 +235,10 @@ fetch('works.json').then(r=>r.json()).then(data=>{
   const main = works[0];
 
   // hero
-  document.getElementById('hero-img').src = main.file;
+  const heroImg=document.getElementById('hero-img');
+  heroImg.src = main.file;
+  heroImg.width = main.width;
+  heroImg.height = main.height;
   document.getElementById('hero-title').innerHTML =
     `<div class="title-main">${main.title}</div><div class="award">${main.award.split('（')[0]}　${main.size}<br>${main.materials}</div>`;
 
@@ -309,6 +331,29 @@ const secIo=new IntersectionObserver(es=>{
   });
 },{rootMargin:'-40% 0px -55% 0px'});
 secIds.forEach(id=>secIo.observe(document.getElementById(id)));
+
+// ハンバーガーメニュー（モバイル）
+const menuBtn=document.getElementById('menu-btn');
+const navEl=document.getElementById('nav');
+function closeMenu(){
+  menuBtn.classList.remove('open');
+  navEl.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+  menuBtn.setAttribute('aria-label','メニューを開く');
+}
+function openMenu(){
+  menuBtn.classList.add('open');
+  navEl.classList.add('open');
+  menuBtn.setAttribute('aria-expanded','true');
+  menuBtn.setAttribute('aria-label','メニューを閉じる');
+}
+menuBtn.addEventListener('click',()=>navEl.classList.contains('open')?closeMenu():openMenu());
+navLinks.forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  closeMenu();
+  document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+}));
+addEventListener('resize',()=>{if(innerWidth>700)closeMenu();});
 </script>
 </body>
 </html>
