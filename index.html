@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高村輝美 — 日本画 | Terumi Takamura</title>
+<meta name="description" content="日本画家・高村輝美のポートフォリオ。岩絵具と金泥による心象画の世界。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --ink:#2b2a26; --sub:#6f6a5f; --gold:#a8894a; --line:#e3ddd0;
+  --serif:'Shippori Mincho',serif; --sans:'Zen Kaku Gothic New',sans-serif;
+  /* 8ptスペーシングスケール（余白は必ずこの倍数を使う） */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px;
+  --s8:64px; --s10:80px; --s12:96px; --s15:120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.9;letter-spacing:.06em}
+section{scroll-margin-top:80px}
+img{user-select:none}
+
+/* ===== header ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:baseline;padding:var(--s3) var(--s5);transition:background .4s,box-shadow .4s}
+header.scrolled{background:rgba(247,244,238,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.brand{font-size:1.02rem;letter-spacing:.3em;white-space:nowrap}
+.brand a{color:inherit;text-decoration:none}
+.brand small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.28em;color:var(--sub)}
+nav{display:flex;gap:var(--s3)}
+nav a{font-family:var(--sans);font-size:.8rem;letter-spacing:.22em;color:var(--sub);text-decoration:none;padding-bottom:8px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+nav a:hover{color:var(--gold)}
+nav a.active{color:var(--ink);border-color:var(--gold)}
+
+/* ===== hero ===== */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:center;padding:112px clamp(24px,6vw,80px) var(--s8);position:relative}
+.hero img{width:100%;max-height:76vh;object-fit:contain;box-shadow:0 30px 60px -30px rgba(43,42,38,.35)}
+.hero-title{writing-mode:vertical-rl;font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:500;letter-spacing:.3em;line-height:1.6;height:min(78vh,640px)}
+.hero-title .award{font-size:.75rem;color:var(--gold);letter-spacing:.3em;margin-top:1.2em}
+.scroll-hint{position:absolute;bottom:var(--s3);left:50%;transform:translateX(-50%);font-family:var(--sans);font-size:.7rem;letter-spacing:.4em;color:var(--sub)}
+.scroll-hint::after{content:"";display:block;width:1px;height:var(--s6);background:var(--sub);margin:var(--s1) auto 0;animation:drop 2.2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== statement ===== */
+.statement{max-width:680px;margin:0 auto;padding:var(--s15) var(--s3)}
+h2.label{font-family:var(--serif);font-size:1.35rem;color:var(--gold);letter-spacing:.42em;margin-bottom:var(--s6);font-weight:500}
+.statement p{font-size:1rem;color:#454138;text-align:justify;margin-bottom:var(--s3)}
+#stmt-more{display:none}
+#stmt-more.open{display:block}
+.more-btn{display:inline-block;background:none;border:1px solid var(--line);color:var(--sub);font-family:var(--sans);font-size:.75rem;letter-spacing:.3em;padding:var(--s2) var(--s5);cursor:pointer;transition:border-color .3s,color .3s}
+.more-btn:hover{border-color:var(--gold);color:var(--gold)}
+hr.sep{border:0;width:1px;height:var(--s8);background:var(--line);margin:0 auto}
+
+/* ===== works ===== */
+.works{max-width:1280px;margin:0 auto;padding:var(--s12) clamp(24px,5vw,80px)}
+.works h2.label{text-align:center}
+.grid{display:flex;flex-wrap:wrap;gap:var(--s5) var(--s3)}
+.card{cursor:zoom-in;width:100%}
+.card .frame{position:relative;overflow:hidden;background:#efeadf;box-shadow:0 16px 36px -22px rgba(43,42,38,.35)}
+.card img{width:100%;height:auto;display:block;transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.card:hover img{transform:scale(1.035)}
+/* クリックできることを示す「＋」バッジ */
+.frame::after{content:"＋";position:absolute;right:var(--s2);bottom:var(--s2);width:var(--s4);height:var(--s4);border-radius:50%;background:rgba(247,244,238,.88);color:var(--gold);font-family:var(--sans);font-size:1.05rem;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 8px rgba(43,42,38,.22);transition:background .3s,color .3s,transform .3s}
+.card:hover .frame::after{background:var(--gold);color:#fff;transform:scale(1.1)}
+.card .info{padding:var(--s2) 0 0}
+.card .info h3{font-size:1.05rem;font-weight:500;letter-spacing:.16em}
+.card .info .year{font-family:var(--sans);font-size:.7rem;color:var(--sub);letter-spacing:.2em;margin-top:8px}
+
+/* ===== lightbox ===== */
+dialog{border:0;background:rgba(24,23,20,.97);width:100vw;height:100vh;max-width:100vw;max-height:100vh;padding:0}
+.lb{display:grid;grid-template-columns:1fr 350px;height:100vh}
+.lb .img-area{display:flex;align-items:center;justify-content:center;padding:5vh 3vw;min-width:0}
+.lb .img-area img{max-width:100%;max-height:88vh;object-fit:contain;box-shadow:0 40px 90px -40px #000}
+.lb aside{background:#221f1b;color:#e9e4d8;padding:var(--s10) var(--s5) var(--s12);overflow-y:auto}
+.lb aside h3{font-size:1.4rem;font-weight:500;letter-spacing:.2em}
+.lb aside .year{font-family:var(--sans);font-size:.72rem;color:#c9a45c;letter-spacing:.24em;margin:var(--s2) 0 var(--s4);line-height:2}
+.lb aside p{font-size:.88rem;line-height:2.2;color:#bdb7a9;text-align:justify}
+.lb-close{position:fixed;top:var(--s3);right:var(--s4);background:none;border:0;color:#e9e4d8;font-family:var(--sans);font-size:.75rem;letter-spacing:.3em;cursor:pointer;z-index:2}
+.lb-close:hover{color:#c9a45c}
+.lb-nav{position:fixed;bottom:var(--s3);left:var(--s4);display:flex;gap:var(--s2);align-items:center}
+.lb-nav button{background:none;border:1px solid #4a463e;color:#e9e4d8;width:var(--s6);height:var(--s6);border-radius:50%;cursor:pointer;font-size:1rem;transition:border-color .3s}
+.lb-nav button:hover{border-color:#c9a45c}
+.lb-count{font-family:var(--sans);font-size:.7rem;letter-spacing:.24em;color:#8d877b}
+
+/* ===== profile ===== */
+.profile{max-width:920px;margin:0 auto;padding:var(--s12) var(--s3)}
+.profile h2.label{text-align:center}
+.profile-inner{display:grid;grid-template-columns:280px 1fr;gap:var(--s8);align-items:start}
+.portrait{aspect-ratio:3/4;border:1px dashed var(--gold);background:#f2eee6;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;color:var(--sub);line-height:2.6}
+.profile .name{font-size:1.8rem;font-weight:500;letter-spacing:.34em;margin-bottom:8px}
+.profile .romaji{font-family:var(--sans);font-size:.72rem;letter-spacing:.34em;color:var(--sub);margin-bottom:var(--s5)}
+.profile dl{display:grid;grid-template-columns:9em 1fr;row-gap:var(--s2);font-size:1rem}
+.profile dt{color:var(--gold);letter-spacing:.2em}
+.profile dd{color:#454138}
+.profile .note{margin-top:var(--s5);font-family:var(--sans);font-size:.75rem;color:var(--sub);letter-spacing:.12em;line-height:2.2}
+
+/* ===== contact ===== */
+.contact{max-width:640px;margin:0 auto;padding:var(--s12) var(--s3) 128px;text-align:center}
+.contact p{font-size:1rem;color:#454138;margin-bottom:var(--s6)}
+.contact .mail{display:inline-block;font-family:var(--sans);font-size:.85rem;letter-spacing:.24em;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:var(--s2) var(--s6);transition:background .3s,color .3s}
+.contact .mail:hover{background:var(--ink);color:var(--bg)}
+
+footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:center;font-family:var(--sans);font-size:.72rem;letter-spacing:.25em;color:var(--sub)}
+
+/* ===== reveal ===== */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* ===== responsive ===== */
+@media (max-width:860px){.lb{grid-template-columns:1fr}.lb aside{display:none}}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:96px}
+  .hero-title{writing-mode:horizontal-tb;height:auto}
+  .profile-inner{grid-template-columns:1fr;gap:40px}
+  .portrait{max-width:240px;margin:0 auto;width:100%}
+  .profile .name,.profile .romaji{text-align:center}
+  .profile dl{grid-template-columns:1fr;row-gap:.2em}
+  .profile dt{margin-top:1.2em}
+}
+@media (max-width:700px){
+  header{padding:var(--s2) var(--s3);align-items:center}
+  .brand{font-size:.9rem}
+  .brand small{display:none}
+  nav{gap:var(--s2)}
+  nav a{font-size:.72rem;letter-spacing:.14em}
+  h2.label{font-size:1.15rem}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="brand"><a href="#top">高村 輝美<small>TERUMI TAKAMURA — NIHONGA</small></a></div>
+  <nav id="nav">
+    <a href="#works">WORKS</a>
+    <a href="#profile">PROFILE</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img id="hero-img" alt="風の童子・雷の童子">
+  <div class="hero-title" id="hero-title"></div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<section class="statement reveal" id="statement">
+  <h2 class="label">制作によせて</h2>
+  <div id="stmt-lead"></div>
+  <div id="stmt-more"></div>
+  <button class="more-btn" id="more-btn">全文を読む</button>
+</section>
+
+<hr class="sep">
+
+<section class="works" id="works">
+  <h2 class="label reveal">WORKS</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<hr class="sep">
+
+<section class="profile reveal" id="profile">
+  <h2 class="label">PROFILE</h2>
+  <div class="profile-inner">
+    <div class="portrait">
+      <span>作家近影<br>PHOTO<br>COMING SOON</span>
+    </div>
+    <div class="bio">
+      <div class="name">高村 輝美</div>
+      <div class="romaji">TERUMI TAKAMURA</div>
+      <dl>
+        <dt>出身</dt><dd>福島県いわき市</dd>
+        <dt>専門</dt><dd>日本画（水干絵具・岩絵具・金泥による心象画）</dd>
+        <dt>2025年度</dt><dd>京都芸術大学 通信教育課程 美術科 日本画コース 卒業</dd>
+        <dt>受賞</dt><dd>卒業制作「風の童子・雷の童子」 コース奨励賞</dd>
+      </dl>
+      <div class="note">※ 展示歴・その他の経歴は現在準備中です。</div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="contact reveal" id="contact">
+  <h2 class="label">CONTACT</h2>
+  <p>作品に関するお問い合わせ、展示のご依頼などは<br>下記よりお気軽にご連絡ください。</p>
+  <a class="mail" href="mailto:contact@example.com">MAIL — お問い合わせ</a>
+</section>
+
+<footer>© TERUMI TAKAMURA. All Rights Reserved.</footer>
+
+<dialog id="lb">
+  <div class="lb">
+    <div class="img-area"><img id="lb-img" alt=""></div>
+    <aside>
+      <h3 id="lb-title"></h3>
+      <div class="year" id="lb-year"></div>
+      <p id="lb-cap"></p>
+    </aside>
+  </div>
+  <button class="lb-close" id="lb-close">CLOSE ✕</button>
+  <div class="lb-nav">
+    <button id="lb-prev" aria-label="前の作品">←</button>
+    <button id="lb-next" aria-label="次の作品">→</button>
+    <span class="lb-count" id="lb-count"></span>
+  </div>
+</dialog>
+
+<script>
+let works=[], cur=0;
+
+fetch('works.json').then(r=>r.json()).then(data=>{
+  works = data.works;
+  const main = works[0];
+
+  // hero
+  document.getElementById('hero-img').src = main.file;
+  document.getElementById('hero-title').innerHTML =
+    `${main.title}<div class="award">${main.award.split('（')[0]}　${main.size}<br>${main.materials}</div>`;
+
+  // statement（冒頭2段落＋残りは「全文を読む」）
+  const paras = main.caption.split('\n').filter(t=>t.trim());
+  const lead = document.getElementById('stmt-lead');
+  const more = document.getElementById('stmt-more');
+  paras.slice(0,2).forEach(t=>{const p=document.createElement('p');p.textContent=t;lead.appendChild(p);});
+  paras.slice(2).forEach(t=>{const p=document.createElement('p');p.textContent=t;more.appendChild(p);});
+  const btn=document.getElementById('more-btn');
+  if(paras.length<=2) btn.style.display='none';
+  btn.onclick=()=>{
+    const open = more.classList.toggle('open');
+    btn.textContent = open ? '閉じる' : '全文を読む';
+  };
+
+  // works grid
+  const grid=document.getElementById('grid');
+  works.forEach((w,i)=>{
+    const c=document.createElement('div');
+    c.className='card reveal';
+    c.style.transitionDelay=(i%3*0.08)+'s';
+    c.innerHTML=`<div class="frame"><img src="${w.file}" alt="${w.title}" width="${w.width}" height="${w.height}" loading="lazy"></div>
+      <div class="info"><h3>${w.title}</h3><div class="year">${w.year}制作</div></div>`;
+    c.onclick=()=>openLb(i);
+    grid.appendChild(c);
+  });
+
+  layoutGrid();
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+});
+
+/* ===== justified gallery（行の高さを揃え、縦横比は保持） ===== */
+function layoutGrid(){
+  const grid=document.getElementById('grid');
+  const cards=[...grid.children];
+  if(!cards.length || !works.length) return;
+  const W=grid.clientWidth-1, GAP=24, TARGET=304;
+  if(W<560){ cards.forEach(c=>c.style.width='100%'); return; }
+  let row=[], arSum=0;
+  const flush=h=>{ row.forEach(o=>o.el.style.width=(o.ar*h).toFixed(1)+'px'); row=[]; arSum=0; };
+  cards.forEach((el,i)=>{
+    const ar=works[i].width/works[i].height;
+    row.push({el,ar}); arSum+=ar;
+    if(arSum*TARGET+GAP*(row.length-1)>=W) flush((W-GAP*(row.length-1))/arSum);
+  });
+  if(row.length) flush(Math.min(TARGET,(W-GAP*(row.length-1))/arSum));
+}
+let rsTimer;
+addEventListener('resize',()=>{clearTimeout(rsTimer);rsTimer=setTimeout(layoutGrid,150);});
+
+/* ===== lightbox ===== */
+const lb=document.getElementById('lb');
+function openLb(i){
+  cur=i; const w=works[i];
+  document.getElementById('lb-img').src=w.file;
+  document.getElementById('lb-title').textContent=w.title;
+  document.getElementById('lb-year').textContent=
+    `${w.year}制作${w.size?'　'+w.size:''}${w.materials?'　'+w.materials:''}`;
+  document.getElementById('lb-cap').textContent=w.caption.replace(/（[^）]*制作）$/,'');
+  document.getElementById('lb-count').textContent=
+    `${String(i+1).padStart(2,'0')} / ${String(works.length).padStart(2,'0')}`;
+  if(!lb.open) lb.showModal();
+}
+document.getElementById('lb-close').onclick=()=>lb.close();
+document.getElementById('lb-prev').onclick=()=>openLb((cur-1+works.length)%works.length);
+document.getElementById('lb-next').onclick=()=>openLb((cur+1)%works.length);
+addEventListener('keydown',e=>{
+  if(!lb.open) return;
+  if(e.key==='ArrowLeft') openLb((cur-1+works.length)%works.length);
+  if(e.key==='ArrowRight') openLb((cur+1)%works.length);
+});
+
+/* ===== header & nav ===== */
+addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('scrolled',scrollY>40));
+
+// 現在地ハイライト
+const secIds=['works','profile','contact'];
+const navLinks=[...document.querySelectorAll('#nav a')];
+const secIo=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+secIds.forEach(id=>secIo.observe(document.getElementById(id)));
+</script>
+</body>
+</html>

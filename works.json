@@ -1,0 +1,138 @@
+{
+  "artist": {
+    "name": "高村 輝美",
+    "name_en": "Terumi Takamura",
+    "course": "京都芸術大学 通信教育課程 日本画コース（2025年度卒業）",
+    "tags": [
+      "日本画",
+      "心象画"
+    ]
+  },
+  "source": "https://www.kyoto-art.ac.jp/t/graduationworks/detail/20397/",
+  "works": [
+    {
+      "id": "main",
+      "title": "風の童子・雷の童子",
+      "year": "2025年12月",
+      "size": "116.7 × 160.6 cm",
+      "materials": "高知麻紙／水干、岩絵具、金泥",
+      "award": "コース奨励賞（京都芸術大学 通信教育課程 卒業制作展2025）",
+      "caption": "日本画を学び始めてから、美術館を訪れる際には、自然と日本画作品に目が向くようになりました。なかでも強い印象を受けたのが、酒井抱一筆《風神雷神図屏風》です。表に描かれた躍動感あふれる風神・雷神だけでなく、裏面の《夏秋草図屏風》にも深く心を打たれました。雷神の背後には雨に打たれる夏草と水流が、風神の背後には野分に吹かれてしなう秋草が描かれており、金地の表に対して、裏は渋い銀地で表現されていて、自然への眼差しと日本画の技法によって、日本の叙情性が美しく昇華された作品であると感じました。\n\n《風神雷神図屏風》は、俵屋宗達に始まり、尾形光琳、酒井抱一、鈴木其一へと、約二百年にわたり描き継がれてきた主題であり、日本美術における重要な系譜を形成しています。現代においても多くの画家が取り組むテーマである点に魅力を感じ、本制作の着想の背景となりました。\n\n制作にあたり、今の自分が最も描きたい身近な存在として、主人の姪の二人の子どもを題材に選びました。三歳の兄と二歳の妹と過ごす時間は大変でありながら、笑いと驚きに満ちており、このかけがえのない瞬間を作品として残したいと考えました。二人が動画に合わせて踊る姿を見たとき、その無邪気な動きが風神・雷神のイメージと重なり、「神にも子ども時代があってよいのではないか」という発想に至りました。\n\n風神の童子「ふうちゃん」は、ボッティチェリ《ヴィーナスの誕生》に描かれた天使を参考にし、口元の表情や花びらを吹き散らす動きによって風の流れを表現しました。雷神の童子「らいちゃん」は、おもちゃの小太鼓で遊ぶ姿から着想し、雷神の太鼓の代わりに小太鼓を持つ姿として描いています。雲の表現には平等院鳳凰堂の雲中供養菩薩像を参考にし、足元には雲と輪宝を配しました。画面上部には天上界の星を、雲の下には大地を潤す雨をイメージして描いています。\n\n制作途中の損傷をきっかけに、「ふうちゃん」「らいちゃん」の上半身に衣装を描きました。平安・鎌倉時代の童子像の装身具や文様を取り入れて描きしました。（2025年12月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_main/34_タカムラ.jpg",
+      "file": "assets/works/01_kaze_rai_no_doji.jpg",
+      "bytes": 267669,
+      "width": 1920,
+      "height": 1388
+    },
+    {
+      "id": "work_1",
+      "title": "夏やさい2023",
+      "year": "2023年5月",
+      "caption": "暑い夏の日、夏やさいの冷たさと美味しさを感じるように背景をブルーにしました。スイカの模様と白いゴーヤのゴツゴツした感じを工夫してみました。（2023年5月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_1/夏やさい2023.jpg",
+      "file": "assets/works/02_natsu_yasai_2023.jpg",
+      "bytes": 174452,
+      "width": 1300,
+      "height": 1115
+    },
+    {
+      "id": "work_2",
+      "title": "風光る",
+      "year": "2023年10月",
+      "caption": "ユリの花の香りが、風に乗って届くような・・・そんな感じを砂子で金粉を散らして表現して描きました。（2023年10月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_2/風光る.jpg",
+      "file": "assets/works/03_kaze_hikaru.jpg",
+      "bytes": 123595,
+      "width": 1300,
+      "height": 772
+    },
+    {
+      "id": "work_3",
+      "title": "秋風 尾長鳥2023",
+      "year": "2023年12月",
+      "caption": "夏が終わって、初秋の暖かい日、風に吹かれながら木の枝に止まっている尾長鳥を描きました。（2023年12月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_3/秋風 尾長鳥2023.jpg",
+      "file": "assets/works/04_akikaze_onagadori_2023.jpg",
+      "bytes": 282466,
+      "width": 1300,
+      "height": 1706
+    },
+    {
+      "id": "work_4",
+      "title": "思いを風に",
+      "year": "2024年7月",
+      "caption": "モデルの背景は、故郷・福島県いわき市の港を望む公園です。東日本大震災では避難拠点となり、幼少期には海水浴の後に家族で立ち寄った思い出の場所。その記憶をもとに描きました。（2024年7月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_4/思いを風に.jpeg",
+      "file": "assets/works/05_omoi_wo_kaze_ni.jpeg",
+      "bytes": 124555,
+      "width": 1300,
+      "height": 846
+    },
+    {
+      "id": "work_5",
+      "title": "薄紫の影",
+      "year": "2024年11月",
+      "caption": "自宅のベランダにある鉢植えの藤の木に、めずらしく沢山の花が咲いて綺麗で、障子越しに見える影もとても美しかったので、画面の中に藤の花と共に描きました。（2024年11月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_5/薄紫の影.JPG",
+      "file": "assets/works/06_usumurasaki_no_kage.jpg",
+      "bytes": 201402,
+      "width": 1300,
+      "height": 1554
+    },
+    {
+      "id": "work_6",
+      "title": "自画像",
+      "year": "2025年2月",
+      "caption": "服のシャツと厚手のカーディガンの素材の違い、背景にある抽象的な風景を工夫して描きました。（2025年2月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_6/自画像.JPG",
+      "file": "assets/works/07_jigazou.jpg",
+      "bytes": 113022,
+      "width": 1300,
+      "height": 1608
+    },
+    {
+      "id": "work_7",
+      "title": "夜明けの光",
+      "year": "2025年7月",
+      "caption": "自宅から歩いて数分のところにある畑です。春、散歩しながら歩く夜明け前の清々しい空気の中の畑の様子を描きました。（2025年7月制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_7/夜明けの光.JPG",
+      "file": "assets/works/08_yoake_no_hikari.jpg",
+      "bytes": 142782,
+      "width": 1300,
+      "height": 838
+    },
+    {
+      "id": "work_8",
+      "title": "尾長鳥2026",
+      "year": "2025年",
+      "caption": "「秋風 尾長鳥2023」の制作スケッチを元に、新たに背景を工夫して描きました。（2025年制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_8/尾長鳥2026.JPG",
+      "file": "assets/works/09_onagadori_2026.jpg",
+      "bytes": 316334,
+      "width": 1300,
+      "height": 1692
+    },
+    {
+      "id": "work_9",
+      "title": "山ユリ（仮題）",
+      "year": "2023年夏",
+      "caption": "日本に古くから根付く、可憐な山ユリの花を描きました。（2023年夏制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_9/IMG_3889.JPG",
+      "file": "assets/works/10_yama_yuri.jpg",
+      "bytes": 125440,
+      "width": 1300,
+      "height": 1706
+    },
+    {
+      "id": "work_10",
+      "title": "祈り（仮題・初期作品）",
+      "year": "2022年",
+      "caption": "2011年3月11日14時46分に発生した「東北地方太平洋沖地震」後、故郷の姿が早く元の美しい姿に戻るようにとの願いを込めて描いた、水干絵具のみで描いた初期の作品です。（2022年制作）",
+      "src_url": "https://www.kyoto-art.ac.jp/_files/GwWork/20397/img_10/IMG_3734.jpeg",
+      "file": "assets/works/11_shinsai_shoki_sakuhin.jpeg",
+      "bytes": 153603,
+      "width": 1300,
+      "height": 1604
+    }
+  ]
+}
