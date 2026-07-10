@@ -21,7 +21,8 @@
       "subtitle": "ふうちゃん らいちゃん 蒼空（そら）で遊ぶ…",
       "award": "第85回記念日本画院展 奨励賞・卒業制作 コース奨励賞",
       "width": 1920,
-      "height": 1388
+      "height": 1388,
+      "featured": true
     },
     {
       "id": "kaze_akimeku",
@@ -34,7 +35,8 @@
       "subtitle": "",
       "award": "",
       "width": 1786,
-      "height": 1386
+      "height": 1386,
+      "featured": true
     },
     {
       "id": "yoake",
@@ -47,7 +49,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 838
+      "height": 838,
+      "featured": true
     },
     {
       "id": "jigazou",
@@ -60,7 +63,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 1608
+      "height": 1608,
+      "featured": true
     },
     {
       "id": "onagadori2026",
@@ -73,7 +77,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 1692
+      "height": 1692,
+      "featured": true
     },
     {
       "id": "usumurasaki",
@@ -86,7 +91,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 1554
+      "height": 1554,
+      "featured": true
     },
     {
       "id": "omoi",
@@ -99,7 +105,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 846
+      "height": 846,
+      "featured": true
     },
     {
       "id": "akikaze",
@@ -112,7 +119,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 1706
+      "height": 1706,
+      "featured": true
     },
     {
       "id": "natsuyasai",
@@ -125,7 +133,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 1115
+      "height": 1115,
+      "featured": true
     },
     {
       "id": "kazehikaru",
@@ -138,7 +147,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 772
+      "height": 772,
+      "featured": false
     },
     {
       "id": "yamayuri",
@@ -151,7 +161,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 1706
+      "height": 1706,
+      "featured": false
     },
     {
       "id": "seibutsu",
@@ -164,7 +175,8 @@
       "subtitle": "",
       "award": "",
       "width": 1469,
-      "height": 1129
+      "height": 1129,
+      "featured": false
     },
     {
       "id": "uminokoe",
@@ -177,7 +189,8 @@
       "subtitle": "",
       "award": "",
       "width": 1300,
-      "height": 1604
+      "height": 1604,
+      "featured": false
     },
     {
       "id": "uminokoe2",
@@ -190,7 +203,8 @@
       "subtitle": "",
       "award": "",
       "width": 1571,
-      "height": 658
+      "height": 658,
+      "featured": false
     },
     {
       "id": "saezuri",
@@ -203,7 +217,8 @@
       "subtitle": "",
       "award": "",
       "width": 1640,
-      "height": 1412
+      "height": 1412,
+      "featured": false
     },
     {
       "id": "kibou",
@@ -216,7 +231,8 @@
       "subtitle": "",
       "award": "",
       "width": 1419,
-      "height": 1191
+      "height": 1191,
+      "featured": true
     },
     {
       "id": "soyokaze",
@@ -229,7 +245,8 @@
       "subtitle": "",
       "award": "",
       "width": 1324,
-      "height": 1927
+      "height": 1927,
+      "featured": false
     },
     {
       "id": "gerbera",
@@ -242,7 +259,8 @@
       "subtitle": "",
       "award": "",
       "width": 1851,
-      "height": 1372
+      "height": 1372,
+      "featured": false
     },
     {
       "id": "rhythm",
@@ -255,7 +273,8 @@
       "subtitle": "",
       "award": "",
       "width": 1454,
-      "height": 1041
+      "height": 1041,
+      "featured": false
     },
     {
       "id": "higasa",
@@ -268,7 +287,8 @@
       "subtitle": "",
       "award": "",
       "width": 1446,
-      "height": 1011
+      "height": 1011,
+      "featured": false
     },
     {
       "id": "primavera",
@@ -281,7 +301,8 @@
       "subtitle": "",
       "award": "",
       "width": 1352,
-      "height": 1925
+      "height": 1925,
+      "featured": false
     },
     {
       "id": "tempera",
@@ -294,7 +315,8 @@
       "subtitle": "",
       "award": "",
       "width": 1950,
-      "height": 1409
+      "height": 1409,
+      "featured": false
     },
     {
       "id": "seattle",
@@ -307,7 +329,8 @@
       "subtitle": "",
       "award": "",
       "width": 1416,
-      "height": 1734
+      "height": 1734,
+      "featured": false
     },
     {
       "id": "cyclamen",
@@ -320,7 +343,8 @@
       "subtitle": "",
       "award": "",
       "width": 1398,
-      "height": 1789
+      "height": 1789,
+      "featured": false
     },
     {
       "id": "oregon",
@@ -333,7 +357,8 @@
       "subtitle": "",
       "award": "",
       "width": 1938,
-      "height": 1451
+      "height": 1451,
+      "featured": false
     }
   ]
 }
