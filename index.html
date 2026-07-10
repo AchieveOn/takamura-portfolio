@@ -84,6 +84,8 @@ dialog{border:0;background:rgba(24,23,20,.97);width:100vw;height:100vh;max-width
 .lb .img-area img{max-width:100%;max-height:88vh;object-fit:contain;box-shadow:0 40px 90px -40px #000}
 .lb aside{background:#221f1b;color:#e9e4d8;padding:var(--s10) var(--s5) var(--s12);overflow-y:auto}
 .lb aside h3{font-size:1.4rem;font-weight:500;letter-spacing:.2em}
+.lb aside .subtitle{font-size:.85rem;color:#bdb7a9;letter-spacing:.14em;margin-top:8px}
+.lb aside .subtitle:empty{display:none}
 .lb aside .year{font-family:var(--sans);font-size:.72rem;color:#c9a45c;letter-spacing:.24em;margin:var(--s2) 0 var(--s4);line-height:2}
 .lb aside p{font-size:.88rem;line-height:2.2;color:#bdb7a9;text-align:justify}
 .lb-close{position:fixed;top:var(--s3);right:var(--s4);background:none;border:0;color:#e9e4d8;font-family:var(--sans);font-size:.75rem;letter-spacing:.3em;cursor:pointer;z-index:2}
@@ -99,7 +101,8 @@ dialog{border:0;background:rgba(24,23,20,.97);width:100vw;height:100vh;max-width
 .profile-inner{display:grid;grid-template-columns:280px 1fr;gap:var(--s8);align-items:start}
 .portrait{aspect-ratio:3/4;border:1px dashed var(--gold);background:#f2eee6;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;color:var(--sub);line-height:2.6}
 .profile .name{font-size:1.8rem;font-weight:500;letter-spacing:.34em;margin-bottom:8px}
-.profile .romaji{font-family:var(--sans);font-size:.72rem;letter-spacing:.34em;color:var(--sub);margin-bottom:var(--s5)}
+.profile .romaji{font-family:var(--sans);font-size:.72rem;letter-spacing:.34em;color:var(--sub);margin-bottom:var(--s4)}
+.profile .bio-lead{font-size:.95rem;color:#454138;margin-bottom:var(--s5)}
 .profile dl{display:grid;grid-template-columns:9em 1fr;row-gap:var(--s2);font-size:1rem}
 .profile dt{color:var(--gold);letter-spacing:.2em}
 .profile dd{color:#454138}
@@ -189,13 +192,19 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
     <div class="bio">
       <div class="name">高村 輝美</div>
       <div class="romaji">TERUMI TAKAMURA</div>
+      <p class="bio-lead">日本画（水干絵具・岩絵具・金泥による心象画）。<br>福島県いわき市生まれ、東京都清瀬市在住。</p>
       <dl>
-        <dt>出身</dt><dd>福島県いわき市</dd>
-        <dt>専門</dt><dd>日本画（水干絵具・岩絵具・金泥による心象画）</dd>
-        <dt>2025年度</dt><dd>京都芸術大学 通信教育課程 美術科 日本画コース 卒業</dd>
-        <dt>受賞</dt><dd>卒業制作「風の童子・雷の童子」 コース奨励賞</dd>
+        <dt>1959</dt><dd>福島県いわき市に生まれる</dd>
+        <dt>1982</dt><dd>東京造形大学 デザイン学科 テキスタイルデザイン専攻 卒業</dd>
+        <dt>1982–2021</dt><dd>福島県・東京都の公立中学校 美術科教諭として勤務（2021年定年退職、以後2025年まで時間講師）</dd>
+        <dt>1993–96</dt><dd>渡米し、ベルビューカレッジ（米・ワシントン州シアトル）で水彩画を学ぶ</dd>
+        <dt>2017</dt><dd>臨床美術士（クリニカルアーティスト）3級 取得</dd>
+        <dt>2022</dt><dd>藝術学舎の一般公開講座で日本画を学ぶ</dd>
+        <dt>2023</dt><dd>第82回日本画院展 新人賞受賞「希望ある未来へ」</dd>
+        <dt>2025</dt><dd>京都芸術大学 通信教育部 美術科 日本画コース 卒業（卒業制作「風の童子・雷の童子」コース奨励賞）</dd>
+        <dt>2026</dt><dd>第85回記念日本画院展 奨励賞受賞「風の童子・雷の童子」</dd>
+        <dt>2026–</dt><dd>京都芸術大学大学院 芸術研究科（通信教育）修士課程 在籍</dd>
       </dl>
-      <div class="note">※ 展示歴・その他の経歴は現在準備中です。</div>
     </div>
   </div>
 </section>
@@ -204,8 +213,8 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
 
 <section class="contact reveal" id="contact">
   <h2 class="label">CONTACT</h2>
-  <p>作品に関するお問い合わせ、展示のご依頼などは<br>下記よりお気軽にご連絡ください。</p>
-  <a class="mail" href="mailto:contact@example.com">MAIL — お問い合わせ</a>
+  <p>展示・作品購入・制作のご依頼・取材などについて、<br>下記よりお気軽にお問い合わせください。</p>
+  <a class="mail" href="mailto:terumimeister@gmail.com">MAIL — お問い合わせ</a>
 </section>
 
 <footer>© TERUMI TAKAMURA. All Rights Reserved.</footer>
@@ -215,6 +224,7 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
     <div class="img-area"><img id="lb-img" alt=""></div>
     <aside>
       <h3 id="lb-title"></h3>
+      <div class="subtitle" id="lb-sub"></div>
       <div class="year" id="lb-year"></div>
       <p id="lb-cap"></p>
     </aside>
@@ -232,7 +242,7 @@ let works=[], cur=0;
 
 fetch('works.json').then(r=>r.json()).then(data=>{
   works = data.works;
-  const main = works[0];
+  const main = works.find(w=>w.id==='main') || works[0];
 
   // hero
   const heroImg=document.getElementById('hero-img');
@@ -240,7 +250,7 @@ fetch('works.json').then(r=>r.json()).then(data=>{
   heroImg.width = main.width;
   heroImg.height = main.height;
   document.getElementById('hero-title').innerHTML =
-    `<div class="title-main">${main.title}</div><div class="award">${main.award.split('（')[0]}　${main.size}<br>${main.materials}</div>`;
+    `<div class="title-main">${main.title}</div><div class="award">${main.award}<br>${main.size}　${main.materials}</div>`;
 
   // statement（冒頭2段落＋残りは「全文を読む」）
   const paras = main.caption.split('\n').filter(t=>t.trim());
@@ -301,8 +311,9 @@ function openLb(i){
   cur=i; const w=works[i];
   document.getElementById('lb-img').src=w.file;
   document.getElementById('lb-title').textContent=w.title;
+  document.getElementById('lb-sub').textContent=w.subtitle||'';
   document.getElementById('lb-year').textContent=
-    `${w.year}制作${w.size?'　'+w.size:''}${w.materials?'　'+w.materials:''}`;
+    `${w.year}制作${w.size?'　'+w.size:''}${w.materials?'　'+w.materials:''}${w.award?'　／　'+w.award:''}`;
   document.getElementById('lb-cap').textContent=w.caption.replace(/（[^）]*制作）$/,'');
   document.getElementById('lb-count').textContent=
     `${String(i+1).padStart(2,'0')} / ${String(works.length).padStart(2,'0')}`;
