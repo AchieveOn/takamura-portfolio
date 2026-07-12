@@ -4,6 +4,11 @@
    ============================================================ */
 const Site = (() => {
 
+  /* IntersectionObserver等のGC回収防止（関数スコープのobserverは
+     参照が切れると回収され、出現アニメが永久に発火しなくなる） */
+  const _held = [];
+  const hold = o => { _held.push(o); return o; };
+
   /* ---- ジャスティファイドグリッド（行の高さを揃え、縦横比は保持） ---- */
   function layoutGrid(grid, list){
     const cards = [...grid.children];
@@ -64,10 +69,15 @@ const Site = (() => {
 
   /* ---- スクロール出現 ---- */
   function reveal(){
-    const io = new IntersectionObserver(es => es.forEach(e => {
+    const io = hold(new IntersectionObserver(es => es.forEach(e => {
       if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
-    }), {threshold:.12});
+    }), {threshold:.12}));
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    // 保険：observerが何らかの理由で発火しない環境でも、コンテンツを見えないままにしない
+    setTimeout(() => {
+      if(!document.querySelector('.reveal.on'))
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('on'));
+    }, 4000);
   }
 
   /* ---- ヘッダー背景＋ハンバーガーメニュー ---- */
@@ -98,5 +108,5 @@ const Site = (() => {
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => pairs.forEach(([g, l]) => layoutGrid(g, l)), 150); });
   }
 
-  return {layoutGrid, buildGrid, openLb, initLightbox, reveal, chrome, autoRelayout};
+  return {layoutGrid, buildGrid, openLb, initLightbox, reveal, chrome, autoRelayout, hold};
 })();
