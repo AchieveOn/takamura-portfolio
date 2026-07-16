@@ -106,8 +106,10 @@ dialog{border:0;background:rgba(24,23,20,.97);width:100vw;height:100vh;max-width
 /* ===== profile ===== */
 .profile{max-width:920px;margin:0 auto;padding:var(--s12) var(--s3)}
 .profile h2.label{text-align:center}
-.profile-inner{display:grid;grid-template-columns:280px 1fr;gap:var(--s8);align-items:start}
-.portrait{aspect-ratio:3/4;border:1px dashed var(--gold);background:#f2eee6;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;color:var(--sub);line-height:2.6}
+.profile-inner{display:grid;grid-template-columns:1fr;gap:var(--s8)}
+.portrait-photo{margin:0}
+.portrait-photo img{width:100%;height:auto;display:block;box-shadow:0 24px 48px -28px rgba(43,42,38,.35)}
+.portrait-photo figcaption{font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;color:var(--sub);margin-top:var(--s2);text-align:right}
 .profile .name{font-size:1.8rem;font-weight:500;letter-spacing:.34em;margin-bottom:8px}
 .profile .romaji{font-family:var(--sans);font-size:.72rem;letter-spacing:.34em;color:var(--sub);margin-bottom:var(--s4)}
 .profile .bio-lead{font-size:.95rem;color:#454138;margin-bottom:var(--s5)}
@@ -133,8 +135,7 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;padding-top:96px}
   .hero-title{writing-mode:horizontal-tb;height:auto;max-height:none}
-  .profile-inner{grid-template-columns:1fr;gap:40px}
-  .portrait{max-width:240px;margin:0 auto;width:100%}
+  .profile-inner{gap:40px}
   .profile .name,.profile .romaji{text-align:center}
   .profile dl{grid-template-columns:1fr;row-gap:.2em}
   .profile dt{margin-top:1.2em}
