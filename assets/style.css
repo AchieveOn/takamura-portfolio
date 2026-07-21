@@ -132,7 +132,16 @@ footer{border-top:1px solid var(--line);padding:var(--s6) var(--s5);text-align:c
 .reveal.on{opacity:1;transform:none}
 
 /* ===== responsive ===== */
-@media (max-width:860px){.lb{grid-template-columns:1fr}.lb aside{display:none}}
+/* モバイルのライトボックス：詳細を消さず、画像の下に縦積みで表示 */
+@media (max-width:860px){
+  dialog{overflow-y:auto}
+  .lb{display:block;height:auto;min-height:100vh}
+  .lb .img-area{padding:72px var(--s2) var(--s2)}
+  .lb .img-area img{max-height:56vh;margin:0 auto;display:block}
+  .lb aside{padding:var(--s4) var(--s3) 136px}
+  .lb-nav button{background:rgba(24,23,20,.78)}
+  .lb-count{background:rgba(24,23,20,.78);padding:var(--s1);border-radius:var(--s3)}
+}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;padding-top:96px}
   .hero-title{writing-mode:horizontal-tb;height:auto;max-height:none}
