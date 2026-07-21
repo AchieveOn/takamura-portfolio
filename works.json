@@ -106,7 +106,7 @@
       "award": "",
       "width": 1300,
       "height": 1706,
-      "featured": true
+      "featured": false
     },
     {
       "id": "natsuyasai",
@@ -120,7 +120,7 @@
       "award": "",
       "width": 1300,
       "height": 1115,
-      "featured": true
+      "featured": false
     },
     {
       "id": "kazehikaru",
