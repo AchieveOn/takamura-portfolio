@@ -32,8 +32,9 @@ const Site = (() => {
       const c = document.createElement('div');
       c.className = 'card reveal';
       c.style.transitionDelay = (i % 3 * 0.08) + 's';
+      const spec = [w.size, w.materials].filter(Boolean).join('　');
       c.innerHTML = `<div class="frame"><img src="${w.file}" alt="${w.title}" width="${w.width}" height="${w.height}" loading="lazy"></div>
-        <div class="info"><h3>${w.title}</h3><div class="year">${w.year}制作</div></div>`;
+        <div class="info"><h3>${w.title}</h3><div class="year">${w.year}制作</div>${spec ? `<div class="spec">${spec}</div>` : ''}</div>`;
       c.onclick = () => openLb(navList, navList.indexOf(w));
       grid.appendChild(c);
     });

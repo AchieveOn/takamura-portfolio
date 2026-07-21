@@ -70,6 +70,7 @@ hr.sep{border:0;width:1px;height:var(--s8);background:var(--line);margin:0 auto}
 .card .info{padding:var(--s2) 0 0}
 .card .info h3{font-size:1.05rem;font-weight:500;letter-spacing:.16em}
 .card .info .year{font-family:var(--sans);font-size:.7rem;color:var(--sub);letter-spacing:.2em;margin-top:8px}
+.card .info .spec{font-family:var(--sans);font-size:.7rem;color:var(--sub);letter-spacing:.12em;line-height:1.9;margin-top:8px}
 
 /* ALL WORKS ボタン */
 .all-works{display:flex;justify-content:center;margin-top:var(--s8)}
