@@ -15,14 +15,35 @@ const Site = (() => {
     if(!cards.length || !list.length) return;
     const W = grid.clientWidth - 1, GAP = 24, TARGET = 304;
     if(W < 560){ cards.forEach(c => c.style.width = '100%'); return; }
+
+    // 1) 貪欲に行を組む
+    const items = cards.map((el, i) => ({el, ar: list[i].width / list[i].height}));
+    const rows = [];
     let row = [], arSum = 0;
-    const flush = h => { row.forEach(o => o.el.style.width = (o.ar * h).toFixed(1) + 'px'); row = []; arSum = 0; };
-    cards.forEach((el, i) => {
-      const ar = list[i].width / list[i].height;
-      row.push({el, ar}); arSum += ar;
-      if(arSum * TARGET + GAP * (row.length - 1) >= W) flush((W - GAP * (row.length - 1)) / arSum);
+    items.forEach(it => {
+      row.push(it); arSum += it.ar;
+      if(arSum * TARGET + GAP * (row.length - 1) >= W){ rows.push(row); row = []; arSum = 0; }
     });
-    if(row.length) flush(Math.min(TARGET, (W - GAP * (row.length - 1)) / arSum));
+    if(row.length) rows.push(row);
+
+    // 2) 最終行に1枚だけ孤立したら、直前行と合わせて2行に配り直す
+    let rebalanced = false;
+    if(rows.length >= 2 && rows[rows.length - 1].length === 1){
+      const merged = rows.splice(rows.length - 2, 2).flat();
+      const cut = Math.ceil(merged.length / 2);
+      rows.push(merged.slice(0, cut), merged.slice(cut));
+      rebalanced = true;
+    }
+
+    // 3) 各行を幅ピッタリにジャスティファイ
+    rows.forEach((r, ri) => {
+      const sum = r.reduce((s, it) => s + it.ar, 0);
+      let h = (W - GAP * (r.length - 1)) / sum;
+      const isLast = ri === rows.length - 1;
+      // 通常の最終行は間延び防止で自然高さまで／配り直した行は少し大きくなるのを許容
+      h = Math.min(h, isLast && !rebalanced ? TARGET : TARGET * 1.6);
+      r.forEach(it => it.el.style.width = (it.ar * h).toFixed(1) + 'px');
+    });
   }
 
   /* ---- カード生成。lbList=ライトボックスで前後送りする集合（省略時はlist） ---- */
